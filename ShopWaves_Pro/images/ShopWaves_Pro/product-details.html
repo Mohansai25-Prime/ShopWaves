@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ShopWaves</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img class="brand-logo" src="images/Logo.jpeg" alt="ShopWaves">
+                </a>
+            </div>
+
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="acount.html">Account</a></li>
+                </ul>
+            </nav>
+
+            <a href="cart.html">
+                <img src="images/cart.png" width="30" height="30">
+            </a>
+
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="small-container single-product">
+        <div class="row">
+
+            <!-- LEFT IMAGE -->
+            <div class="col-2">
+                <img src="images/gallery-1.jpg" width="100%" id="ProductImg">
+
+                <div class="small-img-row">
+                    <div class="small-img-col"><img src="images/gallery-1.jpg" class="small-img"></div>
+                    <div class="small-img-col"><img src="images/gallery-2.jpg" class="small-img"></div>
+                    <div class="small-img-col"><img src="images/gallery-3.jpg" class="small-img"></div>
+                    <div class="small-img-col"><img src="images/gallery-4.jpg" class="small-img"></div>
+                </div>
+            </div>
+
+            <!-- RIGHT DETAILS -->
+            <div class="col-2">
+                <p>Home / T-Shirt</p>
+                <h1>Red Printed T-shirt by HRX</h1>
+
+                <!-- Ratings -->
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+
+                <h4>₹1250.00</h4>
+
+                <!-- SIZE -->
+                <label>Size:</label>
+                <select id="sizeSelect">
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <!-- STYLE -->
+                <label>Style:</label>
+                <select id="styleSelect">
+                    <option>D</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                </select>
+
+                <!-- Quantity -->
+                <input type="number" id="qtySelect" value="1">
+
+                <!-- Add to Cart Button -->
+                <button class="add-btn-small add-cart"
+                    data-id="1"
+                    data-name="Red Printed T-shirt by HRX"
+                    data-price="1250"
+                    data-image="images/gallery-1.jpg">
+                    <i class="fas fa-cart-plus"></i> Add
+                </button>
+
+                <h3>Product Details <i class="fas fa-indent"></i></h3>
+                <p>Give your summer wardrobe a style upgrade with the HRX Men's Activity T-shirt.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div class="small-container">
+        <div class="row row-2">
+            <h2>Related Products</h2>
+        </div>
+
+        <div class="row">
+
+            <!-- Related Product 1 -->
+            <div class="col-4">
+                <img src="images/product-9.jpg">
+                <h4>Roadster Rubber Strap Watch</h4>
+
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+
+                <div class="price-row">
+                    <p>₹950.00</p>
+                    <button class="add-btn-small add-cart"
+                        data-id="9"
+                        data-name="Roadster Rubber Strap Watch"
+                        data-price="950"
+                        data-image="images/product-9.jpg">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Related Product 2 -->
+            <div class="col-4">
+                <img src="images/product-10.jpg">
+                <h4>Black HRX Shoes</h4>
+
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                </div>
+
+                <div class="price-row">
+                    <p>₹5500.00</p>
+                    <button class="add-btn-small add-cart"
+                        data-id="10"
+                        data-name="Black HRX Shoes"
+                        data-price="5500"
+                        data-image="images/product-10.jpg">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Related Product 3 -->
+            <div class="col-4">
+                <img src="images/product-11.jpg">
+                <h4>Skechers Female Walking Shoes</h4>
+
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="far fa-star-half-alt"></i>
+                </div>
+
+                <div class="price-row">
+                    <p>₹4500.00</p>
+                    <button class="add-btn-small add-cart"
+                        data-id="11"
+                        data-name="Skechers Female Walking Shoes"
+                        data-price="4500"
+                        data-image="images/product-11.jpg">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="container">
+            <hr>
+            <p class="Copyright">
+                Copyright 2025 - ShopWaves
+            </p>
+        </div>
+    </div>
+
+    <!-- MENU SCRIPT -->
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle(){
+            MenuItems.style.maxHeight =
+                (MenuItems.style.maxHeight === "0px") ? "200px" : "0px";
+        }
+    </script>
+
+    <!-- PRODUCT GALLERY SCRIPT -->
+    <script>
+        var ProductImg = document.getElementById("ProductImg");
+        var SmallImg = document.getElementsByClassName("small-img");
+
+        for (let i = 0; i < SmallImg.length; i++) {
+            SmallImg[i].onclick = function () {
+                ProductImg.src = SmallImg[i].src;
+            };
+        }
+    </script>
+
+    <!-- CART SYSTEM -->
+    <script src="cart.js"></script>
+
+    <!-- AUTO ADD TO CART -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".add-cart").forEach(btn => {
+                btn.addEventListener("click", () => {
+
+                    const qty = Number(document.getElementById("qtySelect")?.value || 1);
+                    const size = document.getElementById("sizeSelect")?.value;
+                    const style = document.getElementById("styleSelect")?.value;
+
+                    const product = {
+                        id: Number(btn.dataset.id),
+                        name: btn.dataset.name + ` (Size: ${size}, Style: ${style})`,
+                        price: Number(btn.dataset.price),
+                        image: btn.dataset.image,
+                        quantity: qty
+                    };
+
+                    addToCart(product);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+function addToCart(product) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Ensure product has required fields
+    product.id = product.id || Date.now();  // fallback if id missing
+    product.price = Number(product.price);  // ensure number
+
+    // Check if already exists
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            image: product.image,
+            price: Number(product.price),
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+}

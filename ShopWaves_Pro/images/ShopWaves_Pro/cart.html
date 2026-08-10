@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | ShopWaves</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img class="brand-logo" src="images/Logo.jpeg" alt="ShopWaves">
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="acount.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html"><img src="images/cart.png" width="30px"></a>
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+        </div>
+    </div>
+
+
+    <!---------------- CART PAGE ---------------->
+    <div class="small-container cart-page">
+
+        <h2 class="section-title">Your Cart</h2>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+            <tbody id="cart-body"></tbody>
+        </table>
+
+        <!-- EMPTY CART MESSAGE -->
+        <p id="empty-cart" class="empty-cart-msg">
+            Your cart is empty. <a href="product.html" class="continue-shopping-link">Continue Shopping</a>
+        </p>
+
+        <!-- COUPON + TOTAL SECTION -->
+        <div class="total-box">
+
+            <!-- Coupon -->
+            <div class="coupon-section">
+                <h3>Have a coupon?</h3>
+
+                <div class="coupon-row">
+                    <input type="text" id="coupon-input" placeholder="Enter coupon code">
+                    <button class="apply-btn" onclick="applyCoupon()">Apply</button>
+                </div>
+
+                <p id="coupon-message" class="coupon-message"></p>
+            </div>
+
+            <!-- Total Summary -->
+            <div class="price-summary">
+                <table>
+                    <tr>
+                        <td>Subtotal</td>
+                        <td id="subtotal">₹0</td>
+                    </tr>
+                    <tr>
+                        <td>Discount</td>
+                        <td id="discount">₹0</td>
+                    </tr>
+                    <tr>
+                        <td>Delivery</td>
+                        <td id="delivery">₹49</td>
+                    </tr>
+                    <tr>
+                        <td>Tax (2.4%)</td>
+                        <td id="tax">₹0</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td id="total"><strong>₹0</strong></td>
+                    </tr>
+                </table>
+
+                <!-- CTA Buttons -->
+                <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+
+                <button class="shopping-btn" onclick="window.location.href='product.html'">Continue Shopping</button>
+
+                <div class="secure">
+                    <i class="fas fa-lock"></i> 100% Secure Payments
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!---------------- FOOTER ---------------->
+    <footer class="sw-footer">
+        <div class="footer-container">
+            
+            <div class="footer-section about">
+                <img src="images/Logo.jpeg" alt="ShopWaves" class="footer-logo">
+                <p>Your trusted destination for premium fashion, footwear & lifestyle essentials.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="product.html">All Products</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Offers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 ShopWaves — All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <!---------------- SCRIPTS ---------------->
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle() {
+            MenuItems.style.maxHeight = (MenuItems.style.maxHeight === "0px") ? "200px" : "0px";
+        }
+    </script>
+
+    <script src="cart.js"></script>
+
+</body>
+</html>
