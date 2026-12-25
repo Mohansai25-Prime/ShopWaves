@@ -40,7 +40,7 @@ jobs:
           if-no-files-found: ignore
       - name: Upload the tested storefront
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
 
@@ -62,4 +62,4 @@ jobs:
     steps:
       - name: Deploy the storefront
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
