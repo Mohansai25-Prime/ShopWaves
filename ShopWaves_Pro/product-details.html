@@ -19,27 +19,21 @@
     <!-- NAVBAR -->
     <div class="container">
         <div class="navbar">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="images/Logo.jpeg" class="brand-logo">
-                </a>
-            </div>
-
-            <nav>
+            <a class="logo" href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="brand-logo"></a>
+            <nav aria-label="Main">
                 <ul id="MenuItems">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="product.html">Product</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Contact</a></li>
+                    <li><a href="product.html">Products</a></li>
                     <li><a href="acount.html">Account</a></li>
                 </ul>
             </nav>
-
-            <a href="cart.html">
-                <img src="images/cart.png" width="30px">
+            <a href="cart.html" class="cart-icon" aria-label="Open cart">
+                <img src="images/cart.png" alt="" width="28" height="28">
+                <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
             </a>
-
-            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+            <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MenuItems">
+                <img src="images/menu.png" width="24" alt="">
+            </button>
         </div>
     </div>
 
@@ -49,13 +43,13 @@
 
             <!-- LEFT PRODUCT IMAGE -->
             <div class="col-2">
-                <img src="images/gallery-1.jpg" id="ProductImg" width="100%">
+                <img src="images/gallery-1.jpg" id="ProductImg" alt="Red printed T-shirt" width="100%">
 
                 <div class="small-img-row">
-                    <div class="small-img-col"><img src="images/gallery-1.jpg" class="small-img"></div>
-                    <div class="small-img-col"><img src="images/gallery-2.jpg" class="small-img"></div>
-                    <div class="small-img-col"><img src="images/gallery-3.jpg" class="small-img"></div>
-                    <div class="small-img-col"><img src="images/gallery-4.jpg" class="small-img"></div>
+                    <div class="small-img-col"><img src="images/gallery-1.jpg" class="small-img" alt="Alternate shirt view"></div>
+                    <div class="small-img-col"><img src="images/gallery-2.jpg" class="small-img" alt="Alternate shirt view"></div>
+                    <div class="small-img-col"><img src="images/gallery-3.jpg" class="small-img" alt="Alternate shirt view"></div>
+                    <div class="small-img-col"><img src="images/gallery-4.jpg" class="small-img" alt="Alternate shirt view"></div>
                 </div>
             </div>
 
@@ -74,19 +68,19 @@
                 <h4>₹1250.00</h4>
 
                 <!-- SIZE -->
-                <label>Select Size</label>
+                <label for="sizeSelect">Select Size</label>
                 <select id="sizeSelect">
                     <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
                 </select>
 
                 <!-- STYLE -->
-                <label>Select Style</label>
+                <label for="styleSelect">Select Style</label>
                 <select id="styleSelect">
                     <option>D</option><option>A</option><option>B</option><option>C</option>
                 </select>
 
                 <!-- QUANTITY -->
-                <label>Qty</label>
+                <label for="qtySelect">Qty</label>
                 <input type="number" id="qtySelect" value="1" min="1" max="9999" required>
 
                 <!-- Add to Cart Button -->
@@ -114,7 +108,7 @@
 
             <!-- Product 1 -->
             <div class="col-4">
-                <img src="images/product-9.jpg">
+                <a href="product-details.html?id=9"><img src="images/product-9.jpg" alt="Roadster Rubber Strap Watch"></a>
                 <h4>Roadster Rubber Strap Watch</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
@@ -133,7 +127,7 @@
 
             <!-- Product 2 -->
             <div class="col-4">
-                <img src="images/product-10.jpg">
+                <a href="product-details.html?id=10"><img src="images/product-10.jpg" alt="Black HRX Shoes"></a>
                 <h4>Black HRX Shoes</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -153,7 +147,7 @@
 
             <!-- Product 3 -->
             <div class="col-4">
-                <img src="images/product-11.jpg">
+                <a href="product-details.html?id=11"><img src="images/product-11.jpg" alt="Skechers Female Walking Shoes"></a>
                 <h4>Skechers Female Walking Shoes</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -174,23 +168,28 @@
     </div>
 
     <!-- FOOTER -->
-    <div class="footer">
-        <div class="container">
-            <hr>
-            <p class="Copyright">© 2025 - ShopWaves</p>
+    <footer class="sw-footer">
+        <div class="footer-container">
+            <div class="footer-section about">
+                <a href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="footer-logo"></a>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="product.html">All products</a></li>
+                    <li><a href="index.html#featured">Featured products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Your visit</h3>
+                <ul>
+                    <li><a href="acount.html">Account preview</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-
-    <!-- MENU SCRIPT -->
-    <script>
-        let MenuItems = document.getElementById("MenuItems");
-        MenuItems.style.maxHeight = "0px";
-
-        function menutoggle() {
-            MenuItems.style.maxHeight =
-                MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
-        }
-    </script>
+        <div class="footer-bottom"><p>ShopWaves · Demo store · No real orders or payments</p></div>
+    </footer>
 
     <!-- PRODUCT IMAGE SWITCHER -->
     <script>
@@ -207,6 +206,27 @@
     <!-- CART SYSTEM -->
     <script src="cart.js"></script>
 
-    <script>bindProductButtons();</script>
+    <script>
+        const selectedId = Number(new URLSearchParams(location.search).get("id"));
+        const product = PRODUCTS.find(p => p.id === selectedId) || PRODUCTS[0];
+        const panel = document.querySelector(".single-product");
+        const add = panel.querySelector(".add-cart");
+        document.title = product.name + " | ShopWaves";
+        if (product.id !== 1) {
+            ProductImg.src = product.image;
+            ProductImg.alt = product.name;
+            panel.querySelector(".small-img-row").hidden = true;
+            panel.querySelector("h1").textContent = product.name;
+            panel.querySelector("h4").textContent = "₹" + product.price.toLocaleString("en-IN");
+            panel.querySelector("p").textContent = "Home / Products";
+            panel.querySelectorAll("label[for=sizeSelect], label[for=styleSelect], select, h3, h3 + p")
+                .forEach(element => element.remove());
+            Object.assign(add.dataset, product);
+            document.querySelectorAll(".col-4").forEach(card => {
+                if (Number(card.querySelector(".add-cart").dataset.id) === product.id) card.remove();
+            });
+        }
+        bindProductButtons();
+    </script>
 </body>
 </html>

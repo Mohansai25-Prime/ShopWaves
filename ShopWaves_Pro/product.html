@@ -21,25 +21,21 @@
     <!-- NAVBAR -->
     <div class="container">
         <div class="navbar">
-            <div class="logo">
-                <a href="index.html">
-    <img src="images/Logo.jpeg" class="brand-logo">
-</a>
-            </div>
-
-            <nav>
+            <a class="logo" href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="brand-logo"></a>
+            <nav aria-label="Main">
                 <ul id="MenuItems">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="product.html">Product</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Contact</a></li>
+                    <li><a href="product.html">Products</a></li>
                     <li><a href="acount.html">Account</a></li>
                 </ul>
             </nav>
-
-            <a href="cart.html"><img src="images/cart.png" width="30" height="30"></a>
-
-            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+            <a href="cart.html" class="cart-icon" aria-label="Open cart">
+                <img src="images/cart.png" alt="" width="28" height="28">
+                <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
+            </a>
+            <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MenuItems">
+                <img src="images/menu.png" width="24" alt="">
+            </button>
         </div>
     </div>
 
@@ -47,12 +43,11 @@
     <div class="small-container">
         <div class="row row-2">
             <h2>All Products</h2>
-            <select>
-                <option>Default Sorting</option>
-                <option>Sort by price</option>
-                <option>Sort by popularity</option>
-                <option>Sort by rating</option>
-                <option>Sort by sale</option>
+            <select id="sort" aria-label="Sort products">
+                <option value="id">Featured</option>
+                <option value="low">Price, low to high</option>
+                <option value="high">Price, high to low</option>
+                <option value="name">Name, A to Z</option>
             </select>
         </div>
 
@@ -62,7 +57,7 @@
 
             <!-- PRODUCT 1 -->
             <div class="col-4">
-                <a href="product-details.html"><img src="images/product-1.jpg"></a>
+                <a href="product-details.html?id=1"><img src="images/product-1.jpg" alt="Red Printed T-Shirt"></a>
                 <h4>Red Printed T-Shirt</h4>
 
                 <div class="rating">
@@ -85,7 +80,7 @@
 
             <!-- PRODUCT 2 -->
             <div class="col-4">
-                <img src="images/product-2.jpg">
+                <a href="product-details.html?id=2"><img src="images/product-2.jpg" alt="Black HRX Shoes"></a>
                 <h4>Black HRX Shoes</h4>
 
                 <div class="rating">
@@ -108,7 +103,7 @@
 
             <!-- PRODUCT 3 -->
             <div class="col-4">
-                <img src="images/product-3.jpg">
+                <a href="product-details.html?id=3"><img src="images/product-3.jpg" alt="Roadster Track"></a>
                 <h4>Roadster Track</h4>
 
                 <div class="rating">
@@ -131,7 +126,7 @@
 
             <!-- PRODUCT 4 -->
             <div class="col-4">
-                <img src="images/product-4.jpg">
+                <a href="product-details.html?id=4"><img src="images/product-4.jpg" alt="Blue PUMA Printed T-Shirt"></a>
                 <h4>Blue PUMA Printed T-Shirt</h4>
 
                 <div class="rating">
@@ -158,7 +153,7 @@
 
             <!-- PRODUCT 5 -->
             <div class="col-4">
-                <img src="images/product-5.jpg">
+                <a href="product-details.html?id=5"><img src="images/product-5.jpg" alt="Gray Shoes"></a>
                 <h4>Gray Shoes</h4>
 
                 <div class="rating">
@@ -181,7 +176,7 @@
 
             <!-- PRODUCT 6 -->
             <div class="col-4">
-                <img src="images/product-6.jpg">
+                <a href="product-details.html?id=6"><img src="images/product-6.jpg" alt="Black PUMA Printed T-Shirt"></a>
                 <h4>Black PUMA Printed T-Shirt</h4>
 
                 <div class="rating">
@@ -204,7 +199,7 @@
 
             <!-- PRODUCT 7 -->
             <div class="col-4">
-                <img src="images/product-7.jpg">
+                <a href="product-details.html?id=7"><img src="images/product-7.jpg" alt="HRX Socks Unisex"></a>
                 <h4>HRX Socks Unisex</h4>
 
                 <div class="rating">
@@ -227,7 +222,7 @@
 
             <!-- PRODUCT 8 -->
             <div class="col-4">
-                <img src="images/product-8.jpg">
+                <a href="product-details.html?id=8"><img src="images/product-8.jpg" alt="Fossil Metal Strap Watch"></a>
                 <h4>Fossil Metal Strap Watch</h4>
 
                 <div class="rating">
@@ -254,7 +249,7 @@
 
             <!-- PRODUCT 9 -->
             <div class="col-4">
-                <img src="images/product-9.jpg">
+                <a href="product-details.html?id=9"><img src="images/product-9.jpg" alt="Roadster Rubber Strap Watch"></a>
                 <h4>Roadster Rubber Strap Watch</h4>
 
                 <div class="rating">
@@ -277,7 +272,7 @@
 
             <!-- PRODUCT 10 -->
             <div class="col-4">
-                <img src="images/product-10.jpg">
+                <a href="product-details.html?id=10"><img src="images/product-10.jpg" alt="Black HRX Shoes"></a>
                 <h4>Black HRX Shoes</h4>
 
                 <div class="rating">
@@ -300,7 +295,7 @@
 
             <!-- PRODUCT 11 -->
             <div class="col-4">
-                <img src="images/product-11.jpg">
+                <a href="product-details.html?id=11"><img src="images/product-11.jpg" alt="Skechers Female Walking Shoes"></a>
                 <h4>Skechers Female Walking Shoes</h4>
 
                 <div class="rating">
@@ -323,7 +318,7 @@
 
             <!-- PRODUCT 12 -->
             <div class="col-4">
-                <img src="images/product-12.jpg">
+                <a href="product-details.html?id=12"><img src="images/product-12.jpg" alt="Rabbit Tracks"></a>
                 <h4>Rabbit Tracks</h4>
 
                 <div class="rating">
@@ -345,38 +340,54 @@
             </div>
         </div>
 
-        <!-- PAGE BUTTONS -->
-        <div class="page-btn">
-            <span>1</span><span>2</span><span>3</span><span>4</span>
-            <span>&#8594;</span>
-        </div>
-
     </div>
 
     <!-- FOOTER -->
-    <div class="footer">
-        <div class="container">
-            <hr>
-            <p class="Copyright">
-                Copyright 2023 - ShopWaves
-            </p>
+    <footer class="sw-footer">
+        <div class="footer-container">
+            <div class="footer-section about">
+                <a href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="footer-logo"></a>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="product.html">All products</a></li>
+                    <li><a href="index.html#featured">Featured products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Your visit</h3>
+                <ul>
+                    <li><a href="acount.html">Account preview</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-
-    <!-- MENU SCRIPT -->
-    <script>
-        var MenuItems = document.getElementById("MenuItems");
-        MenuItems.style.maxHeight = "0px";
-
-        function menutoggle(){
-            MenuItems.style.maxHeight =
-                MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
-        }
-    </script>
+        <div class="footer-bottom"><p>ShopWaves · Demo store · No real orders or payments</p></div>
+    </footer>
 
     <!-- CART ENGINE -->
     <script src="cart.js"></script>
 
-    <script>bindProductButtons();</script>
+    <script>
+        const cards = Array.from(document.querySelectorAll(".col-4"));
+        const rows = [...new Set(cards.map(card => card.parentElement))];
+        document.querySelector("#sort").addEventListener("change", event => {
+            const items = cards.map(card => {
+                const id = Number(card.querySelector(".add-cart").dataset.id);
+                return {card, product: PRODUCTS.find(p => p.id === id)};
+            });
+            items.sort(({product: a}, {product: b}) => {
+                switch (event.target.value) {
+                    case "low": return a.price - b.price;
+                    case "high": return b.price - a.price;
+                    case "name": return a.name.localeCompare(b.name);
+                    default: return a.id - b.id;
+                }
+            });
+            items.forEach(({card}, i) => rows[Math.floor(i / 4)].append(card));
+        });
+        bindProductButtons();
+    </script>
 </body>
 </html>

@@ -15,27 +15,22 @@
 <!-- NAVBAR -->
 <div class="container">
     <div class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/Logo.jpeg" class="brand-logo">
+            <a class="logo" href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="brand-logo"></a>
+            <nav aria-label="Main">
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="acount.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html" class="cart-icon" aria-label="Open cart">
+                <img src="images/cart.png" alt="" width="28" height="28">
+                <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
             </a>
+            <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MenuItems">
+                <img src="images/menu.png" width="24" alt="">
+            </button>
         </div>
-
-        <nav>
-            <ul id="MenuItems">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="product.html">Products</a></li>
-                <li><a href="acount.html">Account</a></li>
-            </ul>
-        </nav>
-
-        <a href="cart.html" class="cart-icon">
-            <img src="images/cart.png" width="30px">
-            <span id="cart-count" class="cart-badge">0</span>
-        </a>
-
-        <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
-    </div>
 </div>
 
 <!-- TITLE -->
@@ -86,14 +81,6 @@
     </a>
 </div>
 
-<!-- MENU JS -->
-<script>
-function menutoggle() {
-    var x = document.getElementById("MenuItems");
-    x.style.maxHeight = x.style.maxHeight === "0px" ? "200px" : "0px";
-}
-</script>
-
 <!-- CART ENGINE -->
 <script src="cart.js"></script>
 
@@ -106,47 +93,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
    <footer class="sw-footer">
         <div class="footer-container">
-
             <div class="footer-section about">
-                <img src="images/Logo.jpeg" alt="ShopWaves" class="footer-logo">
-                <p>Your trusted destination for premium fashion, footwear & lifestyle essentials.</p>
+                <a href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="footer-logo"></a>
             </div>
-
             <div class="footer-section">
                 <h3>Shop</h3>
                 <ul>
-                    <li><a href="product.html">All Products</a></li>
-                    <li><a href="#">New Arrivals</a></li>
-                    <li><a href="#">Best Sellers</a></li>
-                    <li><a href="#">Offers</a></li>
+                    <li><a href="product.html">All products</a></li>
+                    <li><a href="index.html#featured">Featured products</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
-                <h3>Support</h3>
+                <h3>Your visit</h3>
                 <ul>
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Returns</a></li>
-                    <li><a href="#">Shipping Info</a></li>
-                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="acount.html">Account preview</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
                 </ul>
             </div>
-
-            <div class="footer-section">
-                <h3>Follow Us</h3>
-                <ul>
-                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
-                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                </ul>
-            </div>
-
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 ShopWaves — All Rights Reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>ShopWaves · Demo store · No real orders or payments</p></div>
     </footer>
 </body>
 </html>

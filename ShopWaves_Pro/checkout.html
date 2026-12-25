@@ -8,169 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <style>
 
-        /* ---------------- CHECKOUT PAGE STYLE ---------------- */
-
-        .checkout-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 20px;
-            font-weight: 700;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: "";
-            width: 80px;
-            height: 4px;
-            background: #ff523b;
-            margin: 10px auto 0;
-            display: block;
-            border-radius: 10px;
-        }
-
-        .checkout-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 25px;
-        }
-
-        /* LEFT SIDE (Billing / Payment / Delivery) */
-        .checkout-box {
-            background: #fff;
-            padding: 22px 25px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-        }
-
-        .checkout-box h3 {
-            margin-bottom: 18px;
-            font-size: 22px;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .checkout-box input,
-        .checkout-box textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-size: 15px;
-        }
-
-        .checkout-box textarea {
-            height: 100px;
-        }
-
-        .payment-option,
-        .delivery-option {
-            display: block;
-            margin-bottom: 15px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .payment-option input,
-        .delivery-option input {
-            margin-right: 10px;
-            transform: scale(1.2);
-        }
-
-        /* ---------------- RIGHT SIDE (Order Summary) ---------------- */
-
-        .summary-box {
-            background: #fff;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-            position: sticky;
-            top: 100px;
-        }
-
-        .summary-box h3 {
-            margin-bottom: 18px;
-            font-size: 22px;
-        }
-
-        .summary-items {
-            margin-bottom: 10px;
-        }
-
-        .summary-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .summary-item img {
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
-            margin-right: 10px;
-            object-fit: cover;
-        }
-
-        .summary-item small {
-            color: #777;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 8px 0;
-            font-size: 16px;
-        }
-
-        .total-row {
-            font-weight: 700;
-            font-size: 18px;
-            margin-top: 10px;
-        }
-
-        .place-order-btn {
-            background: #ff523b;
-            width: 100%;
-            padding: 14px;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        .place-order-btn:hover {
-            background: #e6452f;
-        }
-
-        .secure {
-            text-align: center;
-            margin-top: 10px;
-            color: #777;
-            font-size: 14px;
-        }
-
-        @media(max-width:900px){
-            .checkout-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    </style>
 
 </head>
 
@@ -179,22 +17,23 @@
     <!-- NAVBAR -->
     <div class="container">
         <div class="navbar">
-            <div class="logo">
-                <a href="index.html"><img class="brand-logo" src="images/Logo.jpeg"></a>
-            </div>
-            <nav>
+            <a class="logo" href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="brand-logo"></a>
+            <nav aria-label="Main">
                 <ul id="MenuItems">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="product.html">Products</a></li>
                     <li><a href="acount.html">Account</a></li>
                 </ul>
             </nav>
-            <a href="cart.html"><img src="images/cart.png" width="30px"></a>
-            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+            <a href="cart.html" class="cart-icon" aria-label="Open cart">
+                <img src="images/cart.png" alt="" width="28" height="28">
+                <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
+            </a>
+            <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MenuItems">
+                <img src="images/menu.png" width="24" alt="">
+            </button>
         </div>
     </div>
-
-
 
     <!-- CHECKOUT SECTION -->
     <div class="checkout-container">
@@ -209,20 +48,20 @@
                 <!-- BILLING -->
                 <div class="checkout-box">
                     <h3>Billing Details</h3>
+                    <p class="demo-note">Use sample details only. This demo sends no orders or payments.</p>
 
                     <div class="form-row">
-                        <input type="text" placeholder="Full Name" required>
-                        <input type="text" placeholder="Phone Number" required>
+                        <input type="text" aria-label="Full Name" placeholder="Full Name" required>
+                        <input aria-label="Phone Number" placeholder="Phone Number" type="tel" pattern="[0-9]{10}" title="Enter a ten-digit sample number" required>
                     </div>
 
                     <div class="form-row">
-                        <input type="email" placeholder="Email Address" required>
-                        <input type="text" placeholder="Pincode" required>
+                        <input type="email" aria-label="Email Address" placeholder="Email Address" required>
+                        <input type="text" aria-label="Pincode" placeholder="Pincode" inputmode="numeric" pattern="[0-9]{6}" title="Enter a six-digit PIN code" required>
                     </div>
 
-                    <textarea placeholder="Full Address (House No, Street, Area)" required></textarea>
+                    <textarea aria-label="Full Address (House No, Street, Area)" placeholder="Full Address (House No, Street, Area)" required></textarea>
                 </div>
-
 
                 <!-- PAYMENT -->
                 <div class="checkout-box">
@@ -244,7 +83,6 @@
                     </label>
                 </div>
 
-
                 <!-- DELIVERY -->
                 <div class="checkout-box">
                     <h3>Delivery Options</h3>
@@ -262,8 +100,6 @@
                 </div>
 
             </div>
-
-
 
             <!-- RIGHT PANEL -->
             <div class="checkout-right">
@@ -299,70 +135,38 @@
                         <span id="sum-total">₹0</span>
                     </div>
 
-                    <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+                    <button class="place-order-btn" onclick="placeOrder()">Place demo order</button>
 
-                    <p class="secure"><i class="fas fa-lock"></i> 100% secure payment</p>
+                    <p class="secure"><i class="fas fa-lock"></i> Demo checkout · Use sample details only</p>
                 </div>
             </div>
 
         </div>
     </div>
 
-
-
     <!-- FOOTER -->
     <footer class="sw-footer">
         <div class="footer-container">
             <div class="footer-section about">
-                <img src="images/Logo.jpeg" class="footer-logo">
-                <p>Your trusted destination for premium fashion, footwear & lifestyle essentials.</p>
+                <a href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="footer-logo"></a>
             </div>
-
             <div class="footer-section">
                 <h3>Shop</h3>
                 <ul>
-                    <li><a href="product.html">All Products</a></li>
-                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="product.html">All products</a></li>
+                    <li><a href="index.html#featured">Featured products</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
-                <h3>Support</h3>
+                <h3>Your visit</h3>
                 <ul>
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Returns</a></li>
-                    <li><a href="#">Order Tracking</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h3>Follow Us</h3>
-                <ul>
-                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="acount.html">Account preview</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
                 </ul>
             </div>
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 ShopWaves — All Rights Reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>ShopWaves · Demo store · No real orders or payments</p></div>
     </footer>
-
-
-
-    <!-- MENU SCRIPT -->
-    <script>
-        var MenuItems = document.getElementById("MenuItems");
-        MenuItems.style.maxHeight = "0px";
-
-        function menutoggle() {
-            MenuItems.style.maxHeight =
-                MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
-        }
-    </script>
-
-
 
     <script src="cart.js"></script>
     <script>
@@ -394,6 +198,9 @@
 
         function placeOrder() {
             if (!getCart().length) return;
+            for (const field of document.querySelectorAll(".checkout-left [required]")) {
+                if (!field.reportValidity()) return;
+            }
             alert("Demo order placed! No payment was collected.");
             localStorage.removeItem("cart");
             window.location.href = "index.html";

@@ -194,3 +194,16 @@ function refreshCartViews() {
 }
 window.addEventListener("pageshow", refreshCartViews);
 window.addEventListener("storage", refreshCartViews);
+
+const menuButton = document.querySelector(".menu-icon");
+const links = document.getElementById("MenuItems");
+menuButton.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && links.classList.contains("open")) {
+        menuButton.click();
+        menuButton.focus();
+    }
+});

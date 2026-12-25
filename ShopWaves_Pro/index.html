@@ -22,42 +22,32 @@
     <div class="header">
         <div class="container">
             <div class="navbar">
-
-                <!-- FIXED LOGO -->
-                <div class="logo">
-                    <a href="index.html">
-                        <img src="images/Logo.jpeg" class="brand-logo">
-                    </a>
-                </div>
-
-                <nav>
-                    <ul id="MenuItems">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="product.html">Products</a></li>
-                        <li><a href="">About</a></li>
-                        <li><a href="">Contact</a></li>
-                        <li><a href="acount.html">Account</a></li>
-                    </ul>
-                </nav>
-
-                <!-- CART BADGE -->
-                <a href="cart.html" class="cart-icon">
-                    <img src="images/cart.png" width="30" height="30">
-                    <span id="cart-count" class="cart-badge">0</span>
-                </a>
-
-                <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
-            </div>
+            <a class="logo" href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="brand-logo"></a>
+            <nav aria-label="Main">
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="acount.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html" class="cart-icon" aria-label="Open cart">
+                <img src="images/cart.png" alt="" width="28" height="28">
+                <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
+            </a>
+            <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MenuItems">
+                <img src="images/menu.png" width="24" alt="">
+            </button>
+        </div>
 
             <div class="row">
                 <div class="col-2">
                     <h1>Give Your Workout <br> A New Style!</h1>
-                    <p>Success isn't always about greatness. It's about consistency.<br>Consistent hard work gains success.</p>
+                    <p>From the first warm-up to the walk home, find your fit in our collection of sportswear, shoes and accessories.</p>
                     <a href="product.html" class="btn">Explore Now →</a>
                 </div>
 
                 <div class="col-2">
-                    <img src="images/image1.png">
+                    <img src="images/image1.png" alt="Athletes in motion">
                 </div>
             </div>
         </div>
@@ -67,22 +57,22 @@
     <div class="categories">
         <div class="small-container">
             <div class="row">
-                <div class="col-3"><img src="images/category-1.jpg"></div>
-                <div class="col-3"><img src="images/category-2.jpg"></div>
-                <div class="col-3"><img src="images/category-3.jpg"></div>
+                <div class="col-3"><a href="product.html"><img src="images/category-1.jpg" alt="Browse the collection"></a></div>
+                <div class="col-3"><a href="product.html"><img src="images/category-2.jpg" alt="Browse the collection"></a></div>
+                <div class="col-3"><a href="product.html"><img src="images/category-3.jpg" alt="Browse the collection"></a></div>
             </div>
         </div>
     </div>
 
     <!-- FEATURED PRODUCTS -->
     <div class="small-container">
-        <h2 class="title">Featured Products</h2>
+        <h2 class="title" id="featured">Featured Products</h2>
 
         <div class="row">
 
             <!-- PRODUCT 1 -->
             <div class="col-4">
-                <a href="product-details.html?id=1"><img src="images/product-1.jpg"></a>
+                <a href="product-details.html?id=1"><img src="images/product-1.jpg" alt="Red Printed T-Shirt"></a>
                 <h4>Red Printed T-Shirt</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -99,7 +89,7 @@
 
             <!-- PRODUCT 2 -->
             <div class="col-4">
-                <img src="images/product-2.jpg">
+                <a href="product-details.html?id=2"><img src="images/product-2.jpg" alt="Black HRX Shoes"></a>
                 <h4>Black HRX Shoes</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -115,7 +105,7 @@
 
             <!-- PRODUCT 3 -->
             <div class="col-4">
-                <img src="images/product-3.jpg">
+                <a href="product-details.html?id=3"><img src="images/product-3.jpg" alt="Roadster Track"></a>
                 <h4>Roadster Track</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -131,7 +121,7 @@
 
             <!-- PRODUCT 4 -->
             <div class="col-4">
-                <img src="images/product-4.jpg">
+                <a href="product-details.html?id=4"><img src="images/product-4.jpg" alt="Blue PUMA Printed T-Shirt"></a>
                 <h4>Blue PUMA Printed T-Shirt</h4>
                 <div class="rating">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -152,86 +142,29 @@
     <!-- FOOTER -->
     <footer class="sw-footer">
         <div class="footer-container">
-
             <div class="footer-section about">
-                <img src="images/Logo.jpeg" alt="ShopWaves" class="footer-logo">
-                <p>Your trusted destination for premium fashion, footwear & lifestyle essentials.</p>
+                <a href="index.html"><img src="images/Logo.jpeg" alt="ShopWaves home" class="footer-logo"></a>
             </div>
-
             <div class="footer-section">
                 <h3>Shop</h3>
                 <ul>
-                    <li><a href="product.html">All Products</a></li>
-                    <li><a href="#">New Arrivals</a></li>
-                    <li><a href="#">Best Sellers</a></li>
-                    <li><a href="#">Offers</a></li>
+                    <li><a href="product.html">All products</a></li>
+                    <li><a href="index.html#featured">Featured products</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
-                <h3>Support</h3>
+                <h3>Your visit</h3>
                 <ul>
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Returns</a></li>
-                    <li><a href="#">Shipping Info</a></li>
-                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="acount.html">Account preview</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
                 </ul>
             </div>
-
-            <div class="footer-section">
-                <h3>Follow Us</h3>
-                <ul>
-                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
-                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                </ul>
-            </div>
-
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 ShopWaves — All Rights Reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>ShopWaves · Demo store · No real orders or payments</p></div>
     </footer>
 
-   <!-- MENU SCRIPT -->
-<script>
-var MenuItems = document.getElementById("MenuItems");
-MenuItems.style.maxHeight = "0px";
-
-function menutoggle(){
-    MenuItems.style.maxHeight =
-        MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
-}
-</script>
-
-<!-- LOAD CART ENGINE (MANDATORY) -->
 <script src="cart.js"></script>
 
-<!-- FIXED ADD-TO-CART LOGIC -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    document.querySelectorAll(".add-cart").forEach(btn => {
-        btn.addEventListener("click", () => {
-
-            const id = Number(btn.dataset.id);
-            addToCart(id, 1);
-
-            btn.innerHTML = "Added ✓";
-            setTimeout(() => {
-                btn.innerHTML = '<i class="fas fa-cart-plus"></i> Add';
-            }, 700);
-
-            updateCartBadge();
-        });
-    });
-
-    updateCartBadge();
-});
-</script>
-
-
+<script>bindProductButtons();</script>
 </body>
 </html>
