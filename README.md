@@ -4,9 +4,9 @@
 
 A fashion storefront built with HTML, CSS and vanilla JavaScript. Browse 12 products, choose a shirt size and style, and come back to a cart that remembers your picks after a refresh.
 
-[Storefront](ShopWaves_Pro/index.html) · [Product catalogue](ShopWaves_Pro/product.html) · [Cart logic](ShopWaves_Pro/cart.js) · [Checkout](ShopWaves_Pro/checkout.html)
+**[Live demo](https://mohansai25-prime.github.io/ShopWaves/)** · [Storefront HTML](ShopWaves_Pro/index.html) · [Product catalogue](ShopWaves_Pro/product.html) · [Cart logic](ShopWaves_Pro/cart.js) · [Checkout](ShopWaves_Pro/checkout.html)
 
-![ShopWaves desktop preview](storefront.png)
+[![ShopWaves desktop preview](storefront.png)](https://mohansai25-prime.github.io/ShopWaves/)
 
 <details>
 <summary>View the mobile layout</summary>
@@ -29,7 +29,7 @@ Open [the storefront](http://127.0.0.1:8000) in your browser. The checkout is a 
 
 ## Try the cart
 
-1. Open the red T-shirt and add two in size L, style B. Add one in size M.
+1. Open the [red T-shirt](https://mohansai25-prime.github.io/ShopWaves/product-details.html?id=1) and add two in size L, style B. Add one in size M.
 2. Open the cart. The sizes occupy separate rows. Refresh the page, then remove just the medium shirt.
 3. Continue to checkout. Standard delivery gives a total of **₹2,609** for the two remaining shirts. Switching to fast delivery changes it to **₹2,659**.
 
@@ -39,7 +39,7 @@ The catalogue supplies the price. The cart groups items by product ID and select
 
 [The Chrome test](storefront.cjs) sorts products, adds every catalogue item, verifies separate sizes and prices, checks the two delivery fees and completes a simulated order. It also checks image loading and horizontal overflow across the six mobile pages.
 
-[View the latest test run](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml).
+GitHub Pages publishes the tested storefront after the checks pass on `main`. [View the latest run](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml).
 
 ## Project notes
 
