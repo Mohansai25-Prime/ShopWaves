@@ -1,8 +1,19 @@
 # ShopWaves
 
+[![ShopWaves checks](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml/badge.svg?branch=main)](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml)
+
 A fashion storefront built with HTML, CSS and vanilla JavaScript. Browse 12 products, choose a shirt size and style, and come back to a cart that remembers your picks after a refresh.
 
 [Storefront](ShopWaves_Pro/index.html) · [Product catalogue](ShopWaves_Pro/product.html) · [Cart logic](ShopWaves_Pro/cart.js) · [Checkout](ShopWaves_Pro/checkout.html)
+
+![ShopWaves desktop preview](storefront.png)
+
+<details>
+<summary>View the mobile layout</summary>
+
+<img src="mobile-store.png" width="310" alt="ShopWaves phone preview">
+
+</details>
 
 ## Run locally
 
@@ -24,6 +35,12 @@ Open [the storefront](http://127.0.0.1:8000) in your browser. The checkout is a 
 
 The catalogue supplies the price. The cart groups items by product ID and selected options, stores the basket in `localStorage` and recalculates totals whenever quantities change. Both the cart and checkout use the same calculation.
 
+## Browser checks
+
+[The Chrome test](storefront.cjs) sorts products, adds every catalogue item, verifies separate sizes and prices, checks the two delivery fees and completes a simulated order. It also checks image loading and horizontal overflow across the six mobile pages.
+
+[View the latest test run](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml).
+
 ## Project notes
 
-I led a team of four on this storefront. The main implementation is in [ShopWaves_Pro](ShopWaves_Pro/). Account screens are interface prototypes. The project includes [image credits](ShopWaves_Pro/images/img-credit.txt).
+I led a team of four on this storefront. The main implementation is in [ShopWaves_Pro](ShopWaves_Pro/). The guest account screen keeps a display name in the current tab. It never asks for a password. The project includes [image credits](ShopWaves_Pro/images/img-credit.txt).
