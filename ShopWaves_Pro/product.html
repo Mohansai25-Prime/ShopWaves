@@ -377,36 +377,6 @@
     <!-- CART ENGINE -->
     <script src="cart.js"></script>
 
-    <!-- AUTO ADD-TO-CART -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            document.querySelectorAll(".add-cart").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const product = {
-                        id: Number(btn.dataset.id),
-                        name: btn.dataset.name,
-                        price: Number(btn.dataset.price),
-                        image: btn.dataset.image
-                    };
-                    addToCart(product);
-                });
-            });
-        });
-    </script<script src="cart.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    updateCartBadge();
-
-    document.querySelectorAll(".add-cart").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const id = btn.dataset.id;
-            addToCart(id);
-            alert("Added to cart ✅");
-        });
-    });
-});
-</script>>
-
+    <script>bindProductButtons();</script>
 </body>
 </html>

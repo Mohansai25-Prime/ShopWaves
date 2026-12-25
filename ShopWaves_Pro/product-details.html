@@ -87,7 +87,7 @@
 
                 <!-- QUANTITY -->
                 <label>Qty</label>
-                <input type="number" id="qtySelect" value="1" min="1">
+                <input type="number" id="qtySelect" value="1" min="1" max="9999" required>
 
                 <!-- Add to Cart Button -->
                 <button class="add-btn-small add-cart"
@@ -207,41 +207,6 @@
     <!-- CART SYSTEM -->
     <script src="cart.js"></script>
 
-    <!-- ADD TO CART SCRIPT -->
-    <script>
-        document.querySelectorAll(".add-cart").forEach(btn => {
-            btn.addEventListener("click", () => {
-
-                const qty = Number(document.getElementById("qtySelect")?.value || 1);
-                const size = document.getElementById("sizeSelect").value;
-                const style = document.getElementById("styleSelect").value;
-
-                const product = {
-                    id: Number(btn.dataset.id),
-                    name: `${btn.dataset.name} (Size: ${size}, Style: ${style})`,
-                    price: Number(btn.dataset.price),
-                    image: btn.dataset.image,
-                    quantity: qty
-                };
-
-                addToCart(product);
-            });
-        });
-    </script>
-<script src="cart.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    updateCartBadge();
-
-    document.querySelectorAll(".add-cart").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const id = btn.dataset.id;
-            addToCart(id);
-            alert("Added to cart ✅");
-        });
-    });
-});
-</script>
+    <script>bindProductButtons();</script>
 </body>
 </html>

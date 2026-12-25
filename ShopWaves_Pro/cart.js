@@ -14,61 +14,82 @@ const PRODUCTS = [
   { id: 8, name: "Fossil Metal Strap Watch", price: 5550, image: "images/product-8.jpg", rating: 4 },
   { id: 9, name: "Roadster Rubber Strap Watch", price: 950, image: "images/product-9.jpg", rating: 4 },
   { id: 10, name: "Black HRX Shoes", price: 5500, image: "images/product-10.jpg", rating: 4 },
-  { id: 11, name: "Skechers Female Walking Shoes", price: 1550, image: "images/product-11.jpg", rating: 4 },
+  { id: 11, name: "Skechers Female Walking Shoes", price: 4500, image: "images/product-11.jpg", rating: 4 },
   { id: 12, name: "Rabbit Tracks", price: 850, image: "images/product-12.jpg", rating: 4 }
 ];
 
-/* ---- BASIC HELPERS ---- */
-function getCart() { return JSON.parse(localStorage.getItem("cart") || "[]"); }
-function saveCart(c) { localStorage.setItem("cart", JSON.stringify(c)); }
-function findProduct(id) { return PRODUCTS.find(p => p.id === Number(id)); }
+// Only the ID, variant and quantity come from storage. Prices come from the catalogue.
+function cartLine({id, quantity, size, style}) {
+    const product = PRODUCTS.find(p => p.id === Number(id));
+    if (!product || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 9999) return null;
+    const variant = product.id === 1 && ["S", "M", "L", "XL", "XXL"].includes(size)
+        && ["A", "B", "C", "D"].includes(style);
+    const key = variant ? product.id + "-" + size + "-" + style : String(product.id);
+    const name = variant ? product.name + " (Size: " + size + ", Style: " + style + ")" : product.name;
+    return { ...product, key, name, quantity, ...(variant ? {size, style} : {}) };
+}
 
-/* ---- ADD ---- */
-function addToCart(id, qty = 1) {
-    let cart = getCart();
-    id = Number(id);
-
-    const existing = cart.find(i => i.id === id);
-
-    if (existing) {
-        existing.quantity += qty;
-    } else {
-        const p = findProduct(id);
-        if (!p) return;
-
-        cart.push({
-            id: p.id,
-            name: p.name,
-            price: p.price,
-            image: p.image,
-            quantity: qty
-        });
+function getCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("cart") || "[]");
+        return Array.isArray(saved) ? saved.filter(Boolean).map(cartLine).filter(Boolean) : [];
+    } catch {
+        return [];
     }
+}
 
-    saveCart(cart);
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
     updateCartBadge();
 }
 
-/* ---- REMOVE ---- */
-function removeFromCart(id) {
-    id = Number(id);
-    let cart = getCart();
-    cart = cart.filter(i => i.id !== id);
+function addToCart(id, quantity = 1, size, style) {
+    const line = cartLine({id, quantity, size, style});
+    if (!line) return false;
+    const cart = getCart();
+    const existing = cart.find(item => item.key === line.key);
+    if (existing) {
+        if (existing.quantity + quantity > 9999) return false;
+        existing.quantity += quantity;
+    } else {
+        cart.push(line);
+    }
     saveCart(cart);
-    updateCartBadge();
+    return true;
 }
 
-/* ---- UPDATE QTY ---- */
-function updateQty(id, qty) {
-    let cart = getCart();
-    const item = cart.find(i => i.id === Number(id));
+function removeFromCart(key) {
+    saveCart(getCart().filter(item => item.key !== String(key)));
+}
+
+function updateQty(key, value) {
+    const quantity = Number(value);
+    if (value === "" || !Number.isSafeInteger(quantity) || quantity > 9999) return;
+    if (quantity <= 0) return removeFromCart(key);
+    const cart = getCart();
+    const item = cart.find(item => item.key === String(key));
     if (!item) return;
-
-    item.quantity = Number(qty);
-    if (item.quantity <= 0) removeFromCart(id);
-
+    item.quantity = quantity;
     saveCart(cart);
-    updateCartBadge();
+}
+
+// Catalogue cards always add one item. Only the main shirt has configurable options.
+function bindProductButtons() {
+    document.querySelectorAll(".add-cart").forEach(button => {
+        const original = button.innerHTML;
+        let timer;
+        button.addEventListener("click", () => {
+            const detail = button.closest(".single-product");
+            const qty = detail?.querySelector("#qtySelect");
+            if (qty && !qty.reportValidity()) return;
+            const added = addToCart(button.dataset.id, qty ? qty.valueAsNumber : 1,
+                detail?.querySelector("#sizeSelect")?.value,
+                detail?.querySelector("#styleSelect")?.value);
+            button.textContent = added ? "Added ✓" : "Check quantity";
+            clearTimeout(timer);
+            timer = setTimeout(() => { button.innerHTML = original; }, 900);
+        });
+    });
 }
 
 /* ---- CART BADGE ---- */
@@ -81,11 +102,11 @@ function updateCartBadge() {
 }
 
 /* ---- CALCULATE TOTAL ---- */
-function getTotals() {
+function getTotals(deliveryFee = 49) {
     const cart = getCart();
     const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
     const tax = Math.round(subtotal * 0.024);
-    const delivery = cart.length > 0 ? 49 : 0;
+    const delivery = cart.length > 0 ? deliveryFee : 0;
     const total = subtotal + tax + delivery;
 
     return { subtotal, tax, delivery, total };
@@ -98,6 +119,8 @@ function renderCartPage() {
     const cart = getCart();
 
     if (!tbody) return;
+    const checkout = document.querySelector(".checkout-btn");
+    if (checkout) checkout.style.display = cart.length ? "" : "none";
 
     if (cart.length === 0) {
         tbody.innerHTML = "";
@@ -109,19 +132,19 @@ function renderCartPage() {
     if (emptyMsg) emptyMsg.style.display = "none";
 
     tbody.innerHTML = cart.map(i => `
-        <tr data-id="${i.id}">
+        <tr data-id="${i.key}">
             <td>
                 <div class="cart-info">
-                    <img src="${i.image}">
+                    <img src="${i.image}" alt="">
                     <div>
                         <p>${i.name}</p>
-                        <a href="#" class="remove-item" data-id="${i.id}">Remove</a>
+                        <a href="#" class="remove-item" data-id="${i.key}">Remove</a>
                     </div>
                 </div>
             </td>
 
             <td>
-                <input type="number" class="qty-input" value="${i.quantity}" min="1" data-id="${i.id}">
+                <input type="number" class="qty-input" value="${i.quantity}" min="1" max="9999" aria-label="Quantity for ${i.name}" data-id="${i.key}">
             </td>
 
             <td>₹${(i.price * i.quantity).toLocaleString()}</td>
@@ -164,3 +187,10 @@ function updateTotalsUI() {
 
 /* INIT BADGE */
 document.addEventListener("DOMContentLoaded", updateCartBadge);
+function refreshCartViews() {
+    updateCartBadge();
+    renderCartPage();
+    if (typeof updateSummary === "function") updateSummary();
+}
+window.addEventListener("pageshow", refreshCartViews);
+window.addEventListener("storage", refreshCartViews);
