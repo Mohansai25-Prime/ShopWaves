@@ -18,11 +18,16 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Assemble the storefront without archived project copies
+        run: |
+          mkdir -p _site/images
+          cp ShopWaves_Pro/*.html ShopWaves_Pro/*.css ShopWaves_Pro/*.js _site/
+          cp ShopWaves_Pro/images/*.{png,jpg,jpeg} ShopWaves_Pro/images/img-credit.txt _site/images/
       - name: Check the app in Chrome
         run: |
           npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/ui" playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          python3 -m http.server 8432 --bind 127.0.0.1 --directory ShopWaves_Pro &
+          python3 -m http.server 8432 --bind 127.0.0.1 --directory _site &
           curl --retry 5 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8432/ > /dev/null
           node storefront.cjs
       - name: Save browser previews
@@ -33,3 +38,28 @@ jobs:
           path: '*.png'
           retention-days: 3
           if-no-files-found: ignore
+      - name: Upload the tested storefront
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the storefront
+        id: deployment
+        uses: actions/deploy-pages@v4
