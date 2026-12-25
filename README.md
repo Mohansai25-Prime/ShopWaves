@@ -1,0 +1,29 @@
+# ShopWaves
+
+A fashion storefront built with HTML, CSS and vanilla JavaScript. Browse 12 products, choose a shirt size and style, and come back to a cart that remembers your picks after a refresh.
+
+[Storefront](ShopWaves_Pro/index.html) · [Product catalogue](ShopWaves_Pro/product.html) · [Cart logic](ShopWaves_Pro/cart.js) · [Checkout](ShopWaves_Pro/checkout.html)
+
+## Run locally
+
+From a terminal with Git and Python 3 installed, run
+
+```bash
+git clone https://github.com/Mohansai25-Prime/Projects.git
+cd Projects/ShopWaves_Pro
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the storefront](http://127.0.0.1:8000) in your browser. The checkout is a simulation. Use sample details only. No payment is taken or order sent to a server.
+
+## Try the cart
+
+1. Open the red T-shirt and add two in size L, style B. Add one in size M.
+2. Open the cart. The sizes occupy separate rows. Refresh the page, then remove just the medium shirt.
+3. Continue to checkout. Standard delivery gives a total of **₹2,609** for the two remaining shirts. Switching to fast delivery changes it to **₹2,659**.
+
+The catalogue supplies the price. The cart groups items by product ID and selected options, stores the basket in `localStorage` and recalculates totals whenever quantities change. Both the cart and checkout use the same calculation.
+
+## Project notes
+
+I led a team of four on this storefront. The main implementation is in [ShopWaves_Pro](ShopWaves_Pro/). Account screens are interface prototypes. The project includes [image credits](ShopWaves_Pro/images/img-credit.txt).
