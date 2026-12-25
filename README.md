@@ -1,6 +1,6 @@
 # ShopWaves
 
-[![ShopWaves checks](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml/badge.svg?branch=main)](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml)
+[![ShopWaves checks](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml/badge.svg?branch=main)](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml)
 
 A fashion storefront built with HTML, CSS and vanilla JavaScript. Browse 12 products, choose a shirt size and style, and come back to a cart that remembers your picks after a refresh.
 
@@ -20,8 +20,8 @@ A fashion storefront built with HTML, CSS and vanilla JavaScript. Browse 12 prod
 From a terminal with Git and Python 3 installed, run
 
 ```bash
-git clone https://github.com/Mohansai25-Prime/Projects.git
-cd Projects/ShopWaves_Pro
+git clone https://github.com/Mohansai25-Prime/ShopWaves.git
+cd ShopWaves/ShopWaves_Pro
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -39,7 +39,7 @@ The catalogue supplies the price. The cart groups items by product ID and select
 
 [The Chrome test](storefront.cjs) sorts products, adds every catalogue item, verifies separate sizes and prices, checks the two delivery fees and completes a simulated order. It also checks image loading and horizontal overflow across the six mobile pages.
 
-[View the latest test run](https://github.com/Mohansai25-Prime/Projects/actions/workflows/storefront.yml).
+[View the latest test run](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml).
 
 ## Project notes
 
