@@ -19,20 +19,48 @@ async function checkStore() {
     }
   });
   page.setDefaultTimeout(10000);
-  const go = name => page.goto("http://127.0.0.1:8432/" + name + ".html");
-  // A click may have queued a write behind an update in another tab.
-  const settled = () => page.evaluate(() => navigator.locks.request("shopwaves-cart", () => {}));
-  const cart = async () => {
-    await settled();
-    return page.evaluate(() => JSON.parse(localStorage.getItem("cart") || "[]"));
+  const go = async name => {
+    await page.goto("http://127.0.0.1:8432/" + name + ".html");
+    await page.evaluate(() => cartReady);
   };
+  // Read the persisted basket in a transaction queued behind any pending click.
+  const cart = () => page.evaluate(async () => {
+    await cartReady;
+    const db = await database;
+    return new Promise((resolve, reject) => {
+      const read = db.transaction("baskets").objectStore("baskets").get("cart");
+      read.onsuccess = () => resolve(read.result);
+      read.onerror = () => reject(read.error);
+    });
+  });
+  const settled = async () => { await cart(); };
   const rupees = async selector => Number((await page.innerText(selector)).replace(/[^0-9]/g, ""));
-  const clear = () => page.evaluate(() => localStorage.clear());
+  const clear = () => page.evaluate(() => changeCart(items => {
+    items.length = 0;
+    return true;
+  }));
   const checkWidth = async () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(overflow <= 1, page.url() + " exceeds the viewport by " + overflow);
   };
   try {
+    // Seed a previous-version basket once, before the first database connection.
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "yes");
+      localStorage.setItem("cart", JSON.stringify([
+        {id: 2, price: 1, quantity: 2}, {id: 2, quantity: 3}, null, {id: 99, quantity: 1}
+      ]));
+    });
+    await go("cart");
+    assert.equal(await page.locator(".qty-input").count(), 1);
+    assert.equal(await rupees("#subtotal"), 17500);
+    await page.fill(".qty-input", "-1");
+    await page.locator(".qty-input").press("Tab");
+    await settled();
+    assert.equal(await page.inputValue(".qty-input"), "5");
+    await page.click(".remove-item");
+    assert.deepEqual(await cart(), []);
     await go("index");
     await page.evaluate(() => document.fonts.ready);
     await page.locator(".header").screenshot({ path: "storefront.png" });
@@ -61,6 +89,7 @@ async function checkStore() {
     await settled();
     await go("cart");
     await page.reload();
+    await page.evaluate(() => cartReady);
     assert.equal(await page.locator("#cart-body tr").count(), 12);
     await page.locator(".qty-input").first().fill("0");
     await page.locator(".qty-input").first().press("Tab");
@@ -80,16 +109,18 @@ async function checkStore() {
     await settled();
     assert.equal(await rupees("#grand-total"), 2609);
     await page.click(".checkout-btn");
+    await page.evaluate(() => cartReady);
     assert.equal(await rupees("#sum-total"), 2609);
     await page.check('[name=delivery][value="99"]');
     assert.equal(await rupees("#sum-total"), 2659);
     await page.click(".place-order-btn");
     assert.equal((await cart()).length, 1, "Empty billing fields must block checkout");
-    for (const [input, value] of [
+    const details = [
       ["Full Name", "Sample Reader"], ["Phone Number", "0000000000"],
       ["Email Address", "reader@example.test"], ["Pincode", "000000"],
       ["Full Address", "Demo address"]
-    ]) await page.getByPlaceholder(input).fill(value);
+    ];
+    for (const [input, value] of details) await page.getByPlaceholder(input).fill(value);
     await page.getByPlaceholder("Full Address").fill("   ");
     await page.click(".place-order-btn");
     assert.equal(dialogs, 0, "Whitespace cannot be a billing address");
@@ -113,18 +144,26 @@ async function checkStore() {
       for (let i = 0; i < 50; i++) await addToCart(2);
     })));
     assert.equal((await cart())[0].quantity, 100);
-    await other.close();
-    await page.evaluate(() => localStorage.setItem("cart", JSON.stringify([
-      {id: 2, price: 1, quantity: 2}, {id: 2, quantity: 3}, null, {id: 99, quantity: 1}
-    ])));
-    await go("cart");
-    assert.equal(await page.locator(".qty-input").count(), 1);
-    assert.equal(await rupees("#subtotal"), 17500);
-    await page.fill(".qty-input", "-1");
-    await page.locator(".qty-input").press("Tab");
-    assert.equal(await page.inputValue(".qty-input"), "5");
-    await page.click(".remove-item");
+    // A stale quantity change must not remove the 100th addition.
+    assert.equal(await page.evaluate(() => updateQty("2", 0, 99)), false);
+    assert.equal((await cart())[0].quantity, 100);
+
+    // Two tabs submit the same basket. Only one order can be confirmed.
+    const tabs = [page, other];
+    await Promise.all(tabs.map(async tab => {
+      await tab.goto("http://127.0.0.1:8432/checkout.html");
+      await tab.evaluate(() => cartReady);
+      for (const [input, value] of details) await tab.getByPlaceholder(input).fill(value);
+    }));
+    other.on("dialog", async dialog => { dialogs++; await dialog.accept(); });
+    await Promise.all(tabs.map(tab => tab.evaluate(() => document.querySelector(".place-order-btn").click())));
+    await Promise.any(tabs.map(tab => tab.waitForURL("**/index.html", {timeout: 10000})));
+    const loser = tabs.find(tab => tab.url().endsWith("checkout.html"));
+    assert.ok(loser, "Only one tab should redirect to the confirmation page");
+    await loser.waitForSelector(".place-order-btn:disabled");
+    assert.equal(dialogs, 2, "Only one additional order should be placed");
     assert.deepEqual(await cart(), []);
+    await other.close();
     await go("checkout");
     assert.ok(await page.isDisabled(".place-order-btn"));
     assert.equal(await rupees("#sum-total"), 0);
@@ -138,8 +177,8 @@ async function checkStore() {
     await settled();
     for (const name of ["index", "product", "product-details", "checkout", "acount", "cart"]) {
       await go(name);
+      await page.evaluate(() => Promise.all([...document.images].map(image => image.decode())));
       await checkWidth();
-      assert.ok(await page.evaluate(() => [...document.images].every(i => i.naturalWidth > 0)), name);
     }
     assert.equal(await rupees("#grand-total"), 919);
     await page.click(".remove-item");
@@ -157,10 +196,11 @@ async function checkStore() {
     // A failed storage write must never display a successful addition.
     await go("product");
     await page.evaluate(() => {
-      Storage.prototype.setItem = () => { throw new DOMException("Storage full", "QuotaExceededError"); };
+      IDBObjectStore.prototype.put = () => { throw new DOMException("Storage full", "QuotaExceededError"); };
     });
     await buttons.first().click();
     await page.getByRole("alert").filter({ hasText: "Could not save" }).waitFor();
+    await page.reload();
     assert.deepEqual(await cart(), []);
     assert.deepEqual(errors, []);
     console.log("Passed catalogue, variants, totals, checkout and six mobile page checks.");

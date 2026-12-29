@@ -33,17 +33,17 @@ Open [the storefront](http://127.0.0.1:8000) in your browser. The checkout is a 
 2. Open the cart. The sizes occupy separate rows. Refresh the page, then remove just the medium shirt.
 3. Continue to checkout. Standard delivery gives a total of **₹2,609** for the two remaining shirts. Switching to fast delivery changes it to **₹2,659**.
 
-The catalogue supplies the price. The cart groups items by product ID and selected options, stores the basket in `localStorage` and recalculates totals whenever quantities change. Both the cart and checkout use the same calculation.
+The catalogue supplies the price. The cart groups items by product ID and selected options, stores the basket in IndexedDB and recalculates totals whenever quantities change. Both the cart and checkout use the same calculation.
 
 ### Shopping in multiple tabs
 
-On browsers with Web Locks, tabs take turns updating the same basket. If another tab changes the order during checkout, choose **Review updated cart** and check the new total before placing the demo order. Items added after confirmation stay in the basket for the next order. Use a single tab if the browser does not support Web Locks.
+Each update reads and saves the basket in one IndexedDB transaction. On first use, the store imports any existing basket from `localStorage`. If another tab changes the order during checkout, choose **Review updated cart** and check the new total before placing the demo order. Items added after confirmation stay in the basket for the next order. Allow site storage to save changes.
 
 Enter a whole quantity from 1 to 9,999. Setting it to zero removes the row. Negative or fractional values leave the previous quantity in place.
 
 ## Browser checks
 
-[The Chrome test](storefront.cjs) sorts products, adds every catalogue item, verifies separate sizes and prices, checks the two delivery fees and completes a simulated order. It also tests 100 additions across two tabs, changes during checkout, duplicate saved rows, guest sessions, image loading and horizontal overflow across the six mobile pages.
+[The Chrome test](storefront.cjs) sorts products, adds every catalogue item, verifies separate sizes and prices, checks the two delivery fees and completes a simulated order. It also tests 100 additions across two tabs, simultaneous checkout, changes during confirmation, migration of duplicate saved rows, storage failures, guest sessions, image loading and horizontal overflow across the six mobile pages.
 
 GitHub Pages publishes the tested storefront after the checks pass on `main`. [View the latest run](https://github.com/Mohansai25-Prime/ShopWaves/actions/workflows/storefront.yml).
 
