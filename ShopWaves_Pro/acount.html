@@ -80,24 +80,41 @@
     <script>
         const form = document.getElementById("guest-form");
         const session = document.getElementById("guest-session");
-        function updateGuest() {
-            const name = sessionStorage.getItem("shopwaves-guest");
-            form.hidden = Boolean(name);
-            session.hidden = !name;
-            document.getElementById("greeting").textContent = name ? "Welcome, " + name : "";
+        const nickname = document.getElementById("nickname");
+        let guest = "";
+        try {
+            guest = sessionStorage.getItem("shopwaves-guest") || "";
+        } catch {
+            cartNotice("Guest details are temporary because site storage is unavailable.");
         }
+        function updateGuest() {
+            form.hidden = Boolean(guest);
+            session.hidden = !guest;
+            document.getElementById("greeting").textContent = guest ? "Welcome, " + guest : "";
+        }
+        function setGuest(name) {
+            guest = name;
+            try {
+                if (name) sessionStorage.setItem("shopwaves-guest", name);
+                else sessionStorage.removeItem("shopwaves-guest");
+            } catch {
+                cartNotice("Could not save guest changes. They only apply to this page.");
+            }
+            updateGuest();
+        }
+        nickname.addEventListener("input", () => nickname.setCustomValidity(""));
         form.addEventListener("submit", event => {
             event.preventDefault();
-            const name = document.getElementById("nickname").value.trim();
-            if (!name) return;
-            sessionStorage.setItem("shopwaves-guest", name);
+            const name = nickname.value.trim();
+            if (!name) {
+                nickname.setCustomValidity("Enter a display name.");
+                nickname.reportValidity();
+                return;
+            }
+            setGuest(name);
             form.reset();
-            updateGuest();
         });
-        document.querySelector(".end-visit").addEventListener("click", () => {
-            sessionStorage.removeItem("shopwaves-guest");
-            updateGuest();
-        });
+        document.querySelector(".end-visit").addEventListener("click", () => setGuest(""));
         updateGuest();
     </script>
 </body>

@@ -135,6 +135,7 @@
                         <span id="sum-total">₹0</span>
                     </div>
 
+                    <p class="demo-note" id="order-notice" role="alert" hidden></p>
                     <button class="place-order-btn" onclick="placeOrder()">Place demo order</button>
 
                     <p class="secure"><i class="fas fa-lock"></i> Demo checkout · Use sample details only</p>
@@ -170,10 +171,24 @@
 
     <script src="cart.js"></script>
     <script>
+        let reviewedCart = "";
+        let submitting = false;
+        let needsReview = false;
+        const placeButton = document.querySelector(".place-order-btn");
+        const orderNotice = document.getElementById("order-notice");
+
         function updateSummary() {
             const cart = getCart();
             const deliveryFee = Number(document.querySelector('input[name="delivery"]:checked').value);
-            const totals = getTotals(deliveryFee);
+            const totals = getTotals(deliveryFee, cart);
+            const snapshot = JSON.stringify(cart);
+            if (!submitting && reviewedCart && snapshot !== reviewedCart) {
+                needsReview = true;
+                orderNotice.textContent = "Your cart changed. Review the updated items and total.";
+                orderNotice.hidden = false;
+            }
+            reviewedCart = snapshot;
+            placeButton.textContent = needsReview ? "Review updated cart" : "Place demo order";
             const summary = document.getElementById("summary-items");
             summary.innerHTML = cart.map(item => `
                 <div class="summary-item">
@@ -188,7 +203,7 @@
             for (const [key, value] of Object.entries(totals)) {
                 document.getElementById("sum-" + key).textContent = "₹" + value;
             }
-            document.querySelector(".place-order-btn").disabled = cart.length === 0;
+            placeButton.disabled = submitting || cart.length === 0;
         }
 
         document.querySelectorAll('input[name="delivery"]').forEach(input => {
@@ -196,15 +211,51 @@
         });
         updateSummary();
 
-        function placeOrder() {
-            if (!getCart().length) return;
-            for (const field of document.querySelectorAll(".checkout-left [required]")) {
+        const billing = document.querySelectorAll(".checkout-left [required]");
+        for (const field of billing) {
+            field.addEventListener("input", () => field.setCustomValidity(""));
+        }
+
+        async function placeOrder() {
+            if (submitting || placeButton.disabled) return;
+            if (needsReview) {
+                needsReview = false;
+                orderNotice.hidden = true;
+                updateSummary();
+                document.getElementById("summary-items").scrollIntoView({block: "center"});
+                return;
+            }
+            for (const field of billing) {
+                field.setCustomValidity(field.value.trim() ? "" : "Please complete this field.");
                 if (!field.reportValidity()) return;
             }
+            const expected = reviewedCart;
+            submitting = true;
+            placeButton.disabled = true;
+            orderNotice.hidden = true;
+            // Compare and clear before showing confirmation. Items added later belong to the next order.
+            const placed = await changeCart(cart => {
+                if (!cart.length || JSON.stringify(cart) !== expected) return false;
+                cart.length = 0;
+                return true;
+            });
+            if (!placed) {
+                submitting = false;
+                orderNotice.textContent = "Order not placed. Review the current cart and try again.";
+                orderNotice.hidden = false;
+                updateSummary();
+                return;
+            }
             alert("Demo order placed! No payment was collected.");
-            localStorage.removeItem("cart");
             window.location.href = "index.html";
         }
+
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) {
+                submitting = false;
+                updateSummary();
+            }
+        });
     </script>
 </body>
 </html>
