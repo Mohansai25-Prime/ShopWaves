@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '24'
           package-manager-cache: false
       - name: Assemble the storefront without archived project copies
         run: |
@@ -25,14 +25,14 @@ jobs:
           cp ShopWaves_Pro/images/*.{png,jpg,jpeg} ShopWaves_Pro/images/img-credit.txt _site/images/
       - name: Check the app in Chrome
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/ui" playwright@1.56.1
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/ui" playwright@1.66.1
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           python3 -m http.server 8432 --bind 127.0.0.1 --directory _site &
           curl --retry 5 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8432/ > /dev/null
           node storefront.cjs
       - name: Save browser previews
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: shopwaves-preview
           path: '*.png'
@@ -40,7 +40,7 @@ jobs:
           if-no-files-found: ignore
       - name: Upload the tested storefront
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5.0.1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
 
@@ -62,4 +62,4 @@ jobs:
     steps:
       - name: Deploy the storefront
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
