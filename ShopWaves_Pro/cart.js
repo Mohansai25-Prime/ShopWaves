@@ -43,14 +43,7 @@ function cartNotice(message) {
     notice.hidden = !message;
 }
 
-function getCart() {
-    let saved;
-    try {
-        saved = JSON.parse(localStorage.getItem("cart") || "[]");
-    } catch (error) {
-        if (!(error instanceof SyntaxError)) cartNotice("Allow site storage to use the cart.");
-        return [];
-    }
+function normaliseCart(saved) {
     if (!Array.isArray(saved)) return [];
     const lines = new Map();
     for (const raw of saved) {
@@ -64,24 +57,80 @@ function getCart() {
     return [...lines.values()];
 }
 
-// Hold the same origin-wide lock for the full read, change and write in every tab.
-// Browsers without Web Locks still support ordinary single-tab shopping.
+// The displayed cart is a snapshot. Always read the latest committed basket before editing it.
+let displayedCart = [];
+let database;
+let cartUpdates;
+
+function getCart() {
+    return displayedCart;
+}
+
+function openCartDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open("shopwaves", 1);
+        request.onupgradeneeded = () => {
+            const store = request.result.createObjectStore("baskets");
+            let legacy = [];
+            try {
+                legacy = JSON.parse(localStorage.getItem("cart") || "[]");
+            } catch {
+                // A blocked or malformed legacy basket must not prevent a fresh start.
+            }
+            store.put(normaliseCart(legacy), "cart");
+        };
+        request.onsuccess = () => {
+            const db = request.result;
+            db.onversionchange = () => {
+                db.close();
+                database = null;
+            };
+            resolve(db);
+        };
+        request.onerror = () => {
+            database = null;
+            reject(request.error);
+        };
+    });
+}
+
+// IndexedDB serialises read/write transactions on the same store across browser tabs.
 async function changeCart(change) {
-    function commit() {
-        const cart = getCart();
-        if (!change(cart)) return false;
-        if (cart.length) localStorage.setItem("cart", JSON.stringify(cart));
-        else localStorage.removeItem("cart");
-        const notice = document.getElementById("cart-notice");
-        if (notice) notice.hidden = true;
-        return true;
-    }
     try {
-        return navigator.locks
-            ? await navigator.locks.request("shopwaves-cart", commit)
-            : commit();
+        database ??= openCartDatabase();
+        const db = await database;
+        const changed = await new Promise((resolve, reject) => {
+            const tx = db.transaction("baskets", change ? "readwrite" : "readonly");
+            const store = tx.objectStore("baskets");
+            const read = store.get("cart");
+            let cart;
+            let saved = false;
+            read.onsuccess = () => {
+                try {
+                    cart = normaliseCart(read.result);
+                    if (change && change(cart)) {
+                        store.put(cart, "cart");
+                        saved = true;
+                    }
+                } catch {
+                    tx.abort();
+                }
+            };
+            tx.onabort = () => reject(tx.error);
+            tx.oncomplete = () => {
+                displayedCart = cart;
+                resolve(saved);
+            };
+        });
+        if (changed) {
+            const notice = document.getElementById("cart-notice");
+            if (notice) notice.hidden = true;
+            cartUpdates?.postMessage("refresh");
+        }
+        return changed;
     } catch {
-        cartNotice("Could not save the cart. Allow site storage and try again.");
+        cartNotice(change ? "Could not save the cart. Allow site storage and try again."
+            : "Could not load the cart. Allow site storage and refresh this page.");
         return false;
     } finally {
         refreshCartViews();
@@ -231,16 +280,25 @@ function updateTotalsUI(cart) {
     if (tot) tot.textContent = "₹" + t.total.toLocaleString();
 }
 
-/* INIT BADGE */
-document.addEventListener("DOMContentLoaded", updateCartBadge);
 function refreshCartViews() {
     updateCartBadge();
     renderCartPage();
     if (typeof updateSummary === "function") updateSummary();
 }
-window.addEventListener("pageshow", refreshCartViews);
-window.addEventListener("storage", event => {
-    if (event.key === "cart" || event.key === null) refreshCartViews();
+const cartReady = new Promise(resolve => {
+    document.addEventListener("DOMContentLoaded", () => {
+        if ("BroadcastChannel" in window) {
+            cartUpdates = new BroadcastChannel("shopwaves-cart");
+            cartUpdates.onmessage = () => changeCart();
+        }
+        resolve(changeCart());
+    }, {once: true});
+});
+window.addEventListener("pageshow", event => {
+    if (event.persisted) changeCart();
+});
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) changeCart();
 });
 
 const menuButton = document.querySelector(".menu-icon");

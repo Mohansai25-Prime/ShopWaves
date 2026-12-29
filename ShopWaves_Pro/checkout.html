@@ -209,7 +209,7 @@
         document.querySelectorAll('input[name="delivery"]').forEach(input => {
             input.addEventListener("change", updateSummary);
         });
-        updateSummary();
+        placeButton.disabled = true;
 
         const billing = document.querySelectorAll(".checkout-left [required]");
         for (const field of billing) {
@@ -253,7 +253,7 @@
         window.addEventListener("pageshow", event => {
             if (event.persisted) {
                 submitting = false;
-                updateSummary();
+                placeButton.disabled = true;
             }
         });
     </script>
